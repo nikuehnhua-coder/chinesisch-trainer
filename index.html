@@ -404,20 +404,20 @@ const V = document.getElementById('vocab').textContent.split(/\r?\n/).filter(l =
   const i = rest.search(/\(\s*[\u3400-\u9fff]/);
   return { id: line, de: de.trim(), py: rest.slice(0, i).trim(), hz: rest.slice(i).trim().slice(1, -1) };
 });
-const SECTIONS = (() => {
-  const n = Math.max(1, Math.round(V.length / 30)), out = [];
-  for (let i = 0; i < n; i++) {
-    const a = Math.round(i * V.length / n), b = Math.round((i + 1) * V.length / n);
-    out.push({ name: `Abschnitt ${i + 1}`, info: `${a + 1}–${b}`, items: V.slice(a, b) });
-  }
-  return out;
+// Vier Prüfungen: fest gemischt (gleiche Aufteilung auf jedem Gerät), zusammen alle Vokabeln
+const EXAMS = (() => {
+  let x = 2027;
+  const rnd = () => (x = (x * 48271) % 2147483647) / 2147483647;
+  const a = V.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return [0, 1, 2, 3].map(k => a.filter((_, i) => i % 4 === k));
 })();
 
 /* ---------- Speicher ---------- */
 const KEY = 'chinesisch-trainer-v1';
 const DEF = { dir: 'de', hz: true, tones: false };
-let store = { p: {}, s: { ...DEF } };
-try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) store = { p: x.p || {}, s: { ...DEF, ...x.s } }; } catch (e) {}
+let store = { p: {}, s: { ...DEF }, x: {} }; // x: Stand der Prüfungen
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) store = { p: x.p || {}, s: { ...DEF, ...x.s }, x: x.x || {} }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
 // l: 0 neu/angefangen, 1 fast gelernt, 2 gelernt; w: zuletzt falsch; s: schon gesehen
 const prog = v => store.p[v.id] || { l: 0, w: false, s: false };
@@ -455,7 +455,7 @@ function say(v) {
 /* ---------- Antworten prüfen ---------- */
 // "(x)" ist freiwillig, "/" trennt Fassungen
 function variants(s) {
-  const out = [];
+  const out = [s.replace(/[()]/g, '')]; // auch beide Fassungen zusammen gelten
   for (const part of s.split('/')) {
     out.push(part.replace(/[()]/g, ''));
     out.push(part.replace(/\([^()]*\)/g, ''));
@@ -575,8 +575,8 @@ function options(v) {
 
 /* ---------- Ansichten ---------- */
 let view = 'home', sess = null, deck = null;
-const pool = key => key === 'all' ? V : key === 'hard' ? V.filter(v => prog(v).w) : SECTIONS[key].items;
-const title = key => key === 'all' ? 'Alle' : key === 'hard' ? 'Schwierige' : SECTIONS[key].name;
+const pool = key => key === 'all' ? V : V.filter(v => prog(v).w);
+const title = key => key === 'all' ? 'Alle' : 'Schwierige';
 
 function home() {
   view = 'home'; sess = deck = null;
@@ -597,7 +597,14 @@ function home() {
       <label>Töne müssen stimmen <input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></label>
     </div>
     ${sec('all', V.length + ' Vokabeln')}${sec('hard', pool('hard').length + ' Vokabeln')}
-    ${SECTIONS.map((x, i) => sec(i, x.info)).join('')}
+    <h1>Prüfungen</h1>
+    ${EXAMS.map((list, i) => {
+      const x = store.x[i] || {}, open = x.q && x.q.length;
+      return `<div class="sec"><h2><span>Prüfung ${i + 1}</span><small>${list.length} Vokabeln</small></h2>
+        <div class="row"><button class="primary" data-a="exam" data-i="${i}">${open ? `Fortsetzen (noch ${x.q.length})` : 'Starten'}</button>
+        ${open ? `<button data-a="examnew" data-i="${i}">Neu beginnen</button>` : ''}
+        ${x.last ? `<small style="color:var(--mut)">Zuletzt: ${x.last[0]} von ${x.last[1]} richtig</small>` : ''}</div></div>`;
+    }).join('')}
     <button data-a="reset">Fortschritt zurücksetzen</button>`;
   $('#dir').value = s.dir;
   $('#dir').onchange = e => { s.dir = e.target.value; save(); };
@@ -614,6 +621,10 @@ const firstType = v => V.indexOf(v) % 3 === 0 ? 'choice' : 'card';
 // Fortschritt über alles, nicht nur über die laufende Runde
 function progressHead() {
   const items = sess.items, n = items.length;
+  if (sess.exam !== undefined) {
+    const d = n - sess.queue.length;
+    return `<div class="bar"><i class="g" style="width:${d / n * 100}%"></i></div><small>${d} von ${n} beantwortet · ${sess.missed.size} falsch</small>`;
+  }
   const g = items.filter(v => prog(v).l === 2).length, m = items.filter(v => prog(v).l === 1).length;
   const r = sess.seen.size;
   return sess.review
@@ -628,7 +639,7 @@ function nextRound() {
   } else {
     const open = pool(sess.key).filter(v => prog(v).l < 2);
     const rank = v => prog(v).w ? 0 : prog(v).s ? 1 : 2;
-    list = open.slice().sort((a, b) => rank(a) - rank(b)).slice(0, 7);
+    list = shuffle(open).sort((a, b) => rank(a) - rank(b)).slice(0, 7);
   }
   if (!list.length) return done();
   sess.round = list;
@@ -639,10 +650,12 @@ function nextRound() {
 function question() {
   view = 'q';
   const q = sess.queue[0];
-  if (!q) return summary();
+  const exam = sess.exam !== undefined;
+  if (!q) return exam ? examResult() : summary();
+  if (exam) saveExam();
   sess.cur = q; sess.state = 'ask';
   q.opts = q.type === 'choice' ? options(q.v) : null;
-  app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${title(sess.key)}</span></div>
+  app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${exam ? 'Prüfung ' + (sess.exam + 1) : title(sess.key)}</span></div>
     <div class="prog" id="prog">${progressHead()}</div>
     <div class="q">${prompt_(q.v)}</div>
     <div id="answers">${q.type === 'card'
@@ -672,7 +685,10 @@ function grade(ok, toneMiss) {
   sess.queue.shift();
   sess.seen.add(v);
   sess.state = ok ? 'right' : 'wrong';
-  if (!ok) { sess.missed.add(v); sess.requeued = { v, type: prog(v).l >= 1 ? 'type' : firstType(v) }; sess.queue.push(sess.requeued); }
+  sess.requeued = null;
+  if (!ok) sess.missed.add(v);
+  if (!ok && sess.exam === undefined) { sess.requeued = { v, type: prog(v).l >= 1 ? 'type' : firstType(v) }; sess.queue.push(sess.requeued); }
+  if (sess.exam !== undefined) saveExam();
   if (q.type !== 'card') { feedback(ok, toneMiss); $('#prog').innerHTML = progressHead(); }
 }
 function apply(v, ok, before, firstTry) {
@@ -689,7 +705,7 @@ function feedback(ok, toneMiss) {
     b.disabled = true;
     if (q.opts[i] === v) b.classList.add('right'); else if (i === q.picked) b.classList.add('wrong');
   });
-  const copy = !ok && q.type === 'type';
+  const copy = !ok && q.type === 'type' && sess.exam === undefined;
   $('#after').innerHTML = `<div class="fb ${ok ? '' : 'no'}">
       <div>${ok ? 'Richtig!' : 'Falsch. Richtig ist:'}</div>
       <div class="de">${esc(v.de)}</div><div class="py">${esc(v.py)}</div><div class="hz">${esc(v.hz)}</div>
@@ -734,10 +750,38 @@ function done() {
     <div class="row">${pool(sess.key).length ? '<button class="primary" data-a="review">Gemischt wiederholen</button>' : ''}</div>`;
 }
 
+/* ---------- Prüfung: nur schreiben, jede Vokabel einmal ---------- */
+function startExam(i, fresh) {
+  const x = store.x[i] || {}, resume = !fresh && x.q && x.q.length;
+  const list = EXAMS[i];
+  sess = {
+    exam: i, items: list, round: list, seen: new Set(),
+    queue: (resume ? x.q.map(n => V[n]) : shuffle(list)).map(v => ({ v, type: 'type' })),
+    missed: new Set(resume ? x.m.map(n => V[n]) : [])
+  };
+  saveExam();
+  question();
+}
+function saveExam() {
+  const old = store.x[sess.exam] || {};
+  store.x[sess.exam] = { last: old.last, q: sess.queue.map(q => V.indexOf(q.v)), m: [...sess.missed].map(v => V.indexOf(v)) };
+  save();
+}
+function examResult() {
+  view = 'result';
+  const n = sess.items.length, wrong = [...sess.missed], right = n - wrong.length;
+  store.x[sess.exam] = { last: [right, n] }; save();
+  app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>Prüfung ${sess.exam + 1}</span></div>
+    <h1>${right} von ${n} richtig (${Math.round(right / n * 100)} %)</h1>
+    ${wrong.length ? `<p>Diese stehen jetzt auch unter „Schwierige“:</p>
+    <ul class="list">${wrong.map(v => `<li>${esc(v.de)} – ${esc(v.py)} <span class="hz">${esc(v.hz)}</span></li>`).join('')}</ul>` : '<p><b>Alles richtig!</b></p>'}`;
+  window.scrollTo(0, 0);
+}
+
 /* ---------- Karteikarten ---------- */
 function startCards(key) {
   view = 'cards';
-  deck = { key, list: pool(key).slice(), i: 0, back: false };
+  deck = { key, list: shuffle(pool(key)), i: 0, back: false };
   app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span id="pos"></span><button data-a="mix">Mischen</button></div>
     <div class="card" id="card"></div>
     <div class="row center"><button data-a="prev">←</button><button data-a="flip">Umdrehen</button><span id="cardsay"></span><button data-a="fwd">→</button></div>
@@ -789,7 +833,7 @@ app.addEventListener('click', e => {
   if (a === 'home') home();
   else if (a === 'learn') startLearn(k);
   else if (a === 'cards') startCards(k);
-  else if (a === 'reset') { if (confirm('Wirklich den ganzen Fortschritt löschen?')) { store.p = {}; save(); home(); } }
+  else if (a === 'reset') { if (confirm('Wirklich den ganzen Fortschritt löschen?')) { store.p = {}; store.x = {}; save(); home(); } }
   else if (a === 'pick') pick(+b.dataset.i);
   else if (a === 'check') submit();
   else if (a === 'dunno') dunno();
@@ -799,6 +843,8 @@ app.addEventListener('click', e => {
   else if (a === 'next') next();
   else if (a === 'override') override();
   else if (a === 'round') nextRound();
+  else if (a === 'exam') startExam(+b.dataset.i);
+  else if (a === 'examnew') startExam(+b.dataset.i, true);
   else if (a === 'review') startLearn(sess.key, true);
   else if (a === 'mix') { deck.list = shuffle(deck.list); deck.i = 0; deck.back = false; card(); }
   else if (a === 'prev') move(-1);
