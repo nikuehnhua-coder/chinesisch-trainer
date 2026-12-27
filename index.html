@@ -25,7 +25,7 @@ button:disabled{opacity:.4;cursor:default}
 .sec h2 small{font-weight:400;color:var(--mut)}
 .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:12px}
 .bar i{display:block;height:100%}
-.g{background:var(--ok)}.m{background:var(--mid)}
+.g{background:var(--ok)}.l1{background:#d0533f}.l2{background:#e8913a}.l3{background:#d9c23c}.l4{background:var(--ok)}
 label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
 select{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px}
 input[type=checkbox]{width:22px;height:22px}
@@ -419,8 +419,16 @@ const DEF = { dir: 'de', hz: true, tones: false };
 let store = { p: {}, s: { ...DEF }, x: {} }; // x: Stand der Prüfungen
 try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) store = { p: x.p || {}, s: { ...DEF, ...x.s }, x: x.x || {} }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-// l: 0 neu/angefangen, 1 fast gelernt, 2 gelernt; w: zuletzt falsch; s: schon gesehen
+// l: Stufe 0–4; w: zuletzt falsch; s: schon gesehen; t: Zeitpunkt des letzten Stufenwechsels
+const LEVEL = ['Neu', 'Angekratzt', 'Halb drin', 'Fast sicher', 'Sitzt'];
+const TOP = 4, MIN = 60e3, HOUR = 60 * MIN;
+const GAP = [0, 10 * MIN, 4 * HOUR, 20 * HOUR]; // so lange muss seit dem letzten Aufstieg vergangen sein
 const prog = v => store.p[v.id] || { l: 0, w: false, s: false };
+const wait = p => p.l === 0 || p.l >= TOP ? 0 : Math.max(0, (p.t || 0) + GAP[p.l] - Date.now());
+const span = ms => ms < HOUR ? `${Math.ceil(ms / MIN)} Min.` : `${Math.ceil(ms / HOUR)} Std.`;
+const count = items => LEVEL.map((_, l) => items.filter(v => prog(v).l === l).length);
+const bar = items => `<div class="bar">${count(items).map((c, l) => l ? `<i class="l${l}" style="width:${items.length ? c / items.length * 100 : 0}%"></i>` : '').join('')}</div>`;
+const tally = items => count(items).map((c, l) => `${c} ${LEVEL[l].toLowerCase()}`).reverse().join(' · ');
 
 /* ---------- Hilfen ---------- */
 const $ = s => document.querySelector(s);
@@ -582,12 +590,12 @@ function home() {
   view = 'home'; sess = deck = null;
   const sec = (key, info) => {
     const items = pool(key), n = items.length;
-    const g = items.filter(v => prog(v).l === 2).length, m = items.filter(v => prog(v).l === 1).length;
-    const pc = x => n ? x / n * 100 : 0;
+    const due = items.filter(v => { const p = prog(v); return p.s && p.l < TOP && !wait(p); }).length;
     return `<div class="sec"><h2><span>${title(key)}</span><small>${info}</small></h2>
-      <div class="bar" title="${g} gelernt, ${m} fast gelernt, ${n - g - m} neu"><i class="g" style="width:${pc(g)}%"></i><i class="m" style="width:${pc(m)}%"></i></div>
+      ${bar(items)}
       <div class="row"><button class="primary" data-a="learn" data-k="${key}" ${n ? '' : 'disabled'}>Lernen</button><button data-a="cards" data-k="${key}" ${n ? '' : 'disabled'}>Karteikarten</button>
-      <small style="color:var(--mut)">${g} gelernt · ${m} fast · ${n - g - m} neu</small></div></div>`;
+      <small style="color:var(--mut)">${due} fällig</small></div>
+      <small style="color:var(--mut)">${tally(items)}</small></div>`;
   };
   const s = store.s;
   app.innerHTML = `<h1>Chinesisch-Vokabeln</h1>
@@ -596,6 +604,7 @@ function home() {
       <label>Schriftzeichen anzeigen <input type="checkbox" id="hz" ${s.hz ? 'checked' : ''}></label>
       <label>Töne müssen stimmen <input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></label>
     </div>
+    <p class="hint">Neu → Angekratzt → Halb drin → Fast sicher → Sitzt<br>Höher geht es nur mit Abstand: nach 10 Min., 4 Std. und 20 Std., ab „Angekratzt“ nur durch Schreiben.</p>
     ${sec('all', V.length + ' Vokabeln')}${sec('hard', pool('hard').length + ' Vokabeln')}
     <h1>Prüfungen</h1>
     ${EXAMS.map((list, i) => {
@@ -625,11 +634,10 @@ function progressHead() {
     const d = n - sess.queue.length;
     return `<div class="bar"><i class="g" style="width:${d / n * 100}%"></i></div><small>${d} von ${n} beantwortet · ${sess.missed.size} falsch</small>`;
   }
-  const g = items.filter(v => prog(v).l === 2).length, m = items.filter(v => prog(v).l === 1).length;
   const r = sess.seen.size;
   return sess.review
     ? `<div class="bar"><i class="g" style="width:${r / n * 100}%"></i></div><small>${r} von ${n} wiederholt</small>`
-    : `<div class="bar"><i class="g" style="width:${g / n * 100}%"></i><i class="m" style="width:${m / n * 100}%"></i></div><small>${g} von ${n} gelernt · ${m} fast gelernt · ${n - g - m} offen</small>`;
+    : `${bar(items)}<small>${tally(items)}</small>`;
 }
 function nextRound() {
   let list;
@@ -637,9 +645,14 @@ function nextRound() {
     if (!sess.rest.length) { sess.rest = shuffle(pool(sess.key)); sess.seen = new Set(); }
     list = sess.rest.splice(0, 7);
   } else {
-    const open = pool(sess.key).filter(v => prog(v).l < 2);
-    const rank = v => prog(v).w ? 0 : prog(v).s ? 1 : 2;
-    list = shuffle(open).sort((a, b) => rank(a) - rank(b)).slice(0, 7);
+    const open = pool(sess.key).filter(v => prog(v).l < TOP);
+    const rank = v => {
+      const p = prog(v);
+      if (p.w && (p.l === 0 || Date.now() - (p.t || 0) >= GAP[1])) return 0;
+      if (p.s && !wait(p)) return 1;
+      return p.s ? 3 : 2;
+    };
+    list = shuffle(open).sort((a, b) => rank(a) - rank(b) || (rank(a) === 3 ? wait(prog(a)) - wait(prog(b)) : 0)).slice(0, 7);
   }
   if (!list.length) return done();
   sess.round = list;
@@ -657,6 +670,7 @@ function question() {
   q.opts = q.type === 'choice' ? options(q.v) : null;
   app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${exam ? 'Prüfung ' + (sess.exam + 1) : title(sess.key)}</span></div>
     <div class="prog" id="prog">${progressHead()}</div>
+    ${!exam && !sess.review && prog(q.v).l && wait(prog(q.v)) ? '<p class="hint">Extra-Übung: zählt noch nicht für die nächste Stufe</p>' : ''}
     <div class="q">${prompt_(q.v)}</div>
     <div id="answers">${q.type === 'card'
       ? '<div class="row center"><button class="primary" data-a="reveal">Umdrehen</button></div><p class="hint">Erst selbst überlegen, dann umdrehen (Leertaste)</p>'
@@ -692,10 +706,18 @@ function grade(ok, toneMiss) {
   if (q.type !== 'card') { feedback(ok, toneMiss); $('#prog').innerHTML = progressHead(); }
 }
 function apply(v, ok, before, firstTry) {
-  store.p[v.id] = ok
-    ? { l: Math.min(2, before.l + 1), w: firstTry ? false : before.w, s: true }
-    : { l: Math.max(0, before.l - 1), w: true, s: true };
+  if (ok) {
+    const up = before.l < TOP && !wait(before);
+    store.p[v.id] = { l: before.l + (up ? 1 : 0), w: firstTry ? false : before.w, s: true, t: up ? Date.now() : before.t };
+  } else {
+    store.p[v.id] = { l: Math.max(0, before.l - 2), w: true, s: true, t: Date.now() };
+  }
   save();
+}
+// Stufe nach der Antwort und wann es frühestens weitergeht
+function levelNote(v) {
+  const p = prog(v), w = wait(p);
+  return `Stufe: <b>${LEVEL[p.l]}</b>${w ? ` · Aufstieg frühestens in ${span(w)}` : ''}`;
 }
 function feedback(ok, toneMiss) {
   const q = sess.cur, v = q.v;
@@ -711,6 +733,7 @@ function feedback(ok, toneMiss) {
       <div class="de">${esc(v.de)}</div><div class="py">${esc(v.py)}</div><div class="hz">${esc(v.hz)}</div>
       ${toneMiss ? `<div class="tone">⚠️ Achte auf die Töne: <b>${esc(v.py)}</b></div>` : ''}
       ${sayBtn(v)}
+      <div><small>${levelNote(v)}</small></div>
     </div>
     ${copy ? `<input class="text" id="copy" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Einmal abschreiben"><p id="copyhint" class="hint"></p>` : ''}
     <div class="row center"><button class="primary" data-a="next">Weiter</button>${ok ? '' : '<button data-a="override">War doch richtig</button>'}</div>`;
@@ -733,20 +756,20 @@ function override() {
 function summary() {
   view = 'summary';
   const items = pool(sess.key);
-  const allDone = sess.key !== 'hard' && items.every(v => prog(v).l === 2);
-  const more = sess.review || items.some(v => prog(v).l < 2);
+  const allDone = sess.key !== 'hard' && items.every(v => prog(v).l === TOP);
+  const more = sess.review || items.some(v => prog(v).l < TOP);
   app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${title(sess.key)}</span></div>
     <h1>Runde geschafft</h1>
     <div class="prog">${progressHead()}</div>
-    <ul class="list">${sess.round.map(v => `<li>${sess.missed.has(v) ? '✗' : '✓'} ${esc(v.de)} – ${esc(v.py)} <span class="hz">${esc(v.hz)}</span><br><small>${['neu', 'fast gelernt', 'gelernt'][prog(v).l]}</small></li>`).join('')}</ul>
-    ${allDone && !sess.review ? '<p><b>Alles in diesem Abschnitt gelernt.</b></p>' : ''}
+    <ul class="list">${sess.round.map(v => `<li>${sess.missed.has(v) ? '✗' : '✓'} ${esc(v.de)} – ${esc(v.py)} <span class="hz">${esc(v.hz)}</span><br><small>${levelNote(v)}</small></li>`).join('')}</ul>
+    ${allDone && !sess.review ? '<p><b>Alles sitzt.</b></p>' : ''}
     <div class="row">${more ? '<button class="primary" data-a="round">Weiter</button>' : '<button class="primary" data-a="review">Gemischt wiederholen</button>'}</div>`;
   window.scrollTo(0, 0);
 }
 function done() {
   view = 'done';
   app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${title(sess.key)}</span></div>
-    <h1>Alles gelernt 🎉</h1>
+    <h1>Alles sitzt 🎉</h1>
     <div class="row">${pool(sess.key).length ? '<button class="primary" data-a="review">Gemischt wiederholen</button>' : ''}</div>`;
 }
 
