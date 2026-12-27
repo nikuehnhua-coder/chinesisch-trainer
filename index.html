@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinesisch-Vokabeln</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Chinesisch">
+<style>
+:root{--bg:#faf9f6;--card:#fff;--fg:#222;--mut:#737373;--line:#ddd9d0;--acc:#2f5d8a;--ok:#2e7d4f;--okbg:#e6f4ea;--no:#b3392f;--nobg:#fbe9e7;--mid:#d9a53c}
+@media (prefers-color-scheme:dark){:root{--bg:#17181a;--card:#212327;--fg:#ececec;--mut:#9a9a9a;--line:#383b40;--acc:#7fb0e0;--ok:#6fcf97;--okbg:#1d3326;--no:#f08b80;--nobg:#3a211f;--mid:#c99a3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC",sans-serif}
+#app{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:8px 0 16px}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:var(--mut)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.sec h2{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between}
+.sec h2 small{font-weight:400;color:var(--mut)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:12px}
+.bar i{display:block;height:100%}
+.g{background:var(--ok)}.m{background:var(--mid)}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+select{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px}
+input[type=checkbox]{width:22px;height:22px}
+.q{font-size:32px;text-align:center;margin:24px 0;overflow-wrap:anywhere}
+.hz{font-family:"PingFang TC","Heiti TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.q .hz,.face .hz{display:block;font-size:1.4em}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;font-size:21px;padding:14px 16px}
+.opt kbd{color:var(--mut);font:14px monospace;margin-right:12px}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.text{width:100%;font-size:24px;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:10px}
+.fb{border-radius:12px;padding:16px;margin:16px 0;text-align:center;border:2px solid var(--ok);background:var(--okbg)}
+.fb.plain{border-color:var(--line);background:var(--card)}
+.fb.no{border-color:var(--no);background:var(--nobg)}
+.fb .de{font-size:22px}.fb .py{font-size:28px;font-weight:600}.fb .hz{font-size:36px}
+.fb.no .py{font-size:36px}.fb.no .hz{font-size:52px}
+.tone{font-size:20px;margin-top:8px}
+.say{display:none;font-size:18px;padding:6px 12px}
+.tts .say{display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:340px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:32px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y;overflow-wrap:anywhere;margin-bottom:14px}
+.face{width:100%}
+.center{justify-content:center}
+.list{list-style:none;padding:0}
+.list li{padding:8px 0;border-bottom:1px solid var(--line)}
+.prog{margin-bottom:16px}.prog .bar{margin-bottom:6px}.prog small{color:var(--mut)}
+.hint{color:var(--mut);font-size:14px;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/plain" id="vocab">Hallo	nǐ hǎo (你好)
+Hallo (am Telefon)	wéi (喂)
+Willkommen	huānyíng (歡迎)
+Wie geht's?	nǐ hǎo ma (你好嗎)
+Mir geht's gut	wǒ hěn hǎo (我很好)
+Mir geht's so lala	wǒ hái hǎo (我還好)
+Mir geht's nicht gut	wǒ bù hǎo (我不好)
+Darf ich fragen …	qǐngwèn (請問)
+gut	hǎo (好)
+richtig, stimmt	duì (對)
+falsch, stimmt nicht	bú duì (不對)
+verstehen	dǒng (懂)
+wissen	zhīdào (知道)
+können (möglich)	néng (能)
+fragen	wèn (問)
+sagen, sprechen	shuō (說)
+Fragepartikel (Ja/Nein-Frage)	ma (嗎)
+Und …? (Rückfrage-Partikel)	ne (呢)
+was	shénme (什麼)
+wer	shéi (誰)
+welche/r/s	nǎ (哪)
+wie viele (kleine Anzahl)	jǐ (幾)
+warum	wèishénme (為什麼)
+weil	yīnwèi (因為)
+sehr (Standard vor Adjektiven)	hěn (很)
+nicht (Verben, Adjektive)	bù (不)
+nicht haben, es gibt nicht	méiyǒu (沒有)
+Partikel für Besitz und Beschreibung	de (的)
+wollen	yào (要)
+mit Nachnamen heißen	xìng (姓)
+heißen	jiào (叫)
+Name	míngzì (名字)
+Wie heißt du?	nǐ jiào shénme míngzì (你叫什麼名字)
+Wie ist dein Nachname?	nǐ xìng shénme (你姓什麼)
+mein Nachname (Kühn)	Kē (柯)
+Aus welchem Land kommst du?	nǐ shì nǎ guó rén (你是哪國人)
+Ich bin Deutscher	wǒ shì Déguó rén (我是德國人)
+Deutschland	Déguó (德國)
+Taiwan	Táiwān (台灣)
+Japan	Rìběn (日本)
+England	Yīngguó (英國)
+Indonesier/in	Yìnní rén (印尼人)
+Vietnamese/Vietnamesin	Yuènán rén (越南人)
+sein (A ist B)	shì (是)
+Student/in, Schüler/in	xuéshēng (學生)
+Lehrer/in	lǎoshī (老師)
+Mitschüler/in	tóngxué (同學)
+Freund/in	péngyǒu (朋友)
+Herr (Anrede)	xiānshēng (先生)
+Frau (Anrede, jünger)	xiǎojiě (小姐)
+Frau (Anrede, verheiratet)	tàitai (太太)
+neu	xīn (新)
+Wie alt bist du?	nǐ jǐ suì (你幾歲)
+Ich bin 22	wǒ èrshí'èr suì (我二十二歲)
+süß, niedlich	kě'ài (可愛)
+hübsch	piàoliàng (漂亮)
+gutaussehend (Mann)	shuài (帥)
+groß (Person), hoch	gāo (高)
+beschäftigt	máng (忙)
+müde	lèi (累)
+ich	wǒ (我)
+du	nǐ (你)
+er / sie / es	tā (他 / 她 / 它)
+wir	wǒmen (我們)
+ihr	nǐmen (你們)
+sie (Plural)	tāmen (他們)
+Sie (höflich)	nín (您)
+Mensch, Person	rén (人)
+alle (Leute)	dàjiā (大家)
+Papa	bàba (爸爸)
+Mama	māma (媽媽)
+Kind	háizi (孩子)
+mögen	xǐhuān (喜歡)
+lieben, gern tun	ài (愛)
+haben, es gibt	yǒu (有)
+essen	chī (吃)
+trinken	hē (喝)
+lernen	xué (學)
+auch	yě (也)
+Tee	chá (茶)
+Dumplings	shuǐjiǎo (水餃)
+Musik	yīnyuè (音樂)
+Fußball	zúqiú (足球)
+Videospiele spielen	wán yóuxì (玩遊戲)
+Wassermelone	xīguā (西瓜)
+Hast du taiwanische Freunde?	nǐ yǒu Táiwān péngyǒu ma (你有台灣朋友嗎)
+Magst du Taiwan?	nǐ xǐhuān Táiwān ma (你喜歡台灣嗎)
+Was isst du gern?	nǐ ài chī shénme (你愛吃什麼)
+Was trinkst du gern?	nǐ ài hē shénme (你愛喝什麼)
+0	líng (零)
+1	yī (一)
+2 (beim Zählen)	èr (二)
+3	sān (三)
+4	sì (四)
+5	wǔ (五)
+6	liù (六)
+7	qī (七)
+8	bā (八)
+9	jiǔ (九)
+10	shí (十)
+100 (Einheit)	bǎi (百)
+1.000 (Einheit)	qiān (千)
+10.000 (Einheit)	wàn (萬)
+heute	jīntiān (今天)
+gestern	zuótiān (昨天)
+morgen	míngtiān (明天)
+jetzt	xiànzài (現在)
+Jahr	nián (年)
+Monat	yuè (月)
+Tag im Datum (Nr.)	hào (號)
+Woche	xīngqí (星期)
+Montag	xīngqí yī (星期一)
+Dienstag	xīngqí èr (星期二)
+Mittwoch	xīngqí sān (星期三)
+Donnerstag	xīngqí sì (星期四)
+Freitag	xīngqí wǔ (星期五)
+Samstag	xīngqí liù (星期六)
+Sonntag	xīngqí tiān (星期天)
+Wochenende	zhōumò (週末)
+Welcher Wochentag ist heute?	jīntiān xīngqí jǐ (今天星期幾)
+Heute ist der 23. August	jīntiān bā yuè èrshísān hào (今天八月二十三號)
+Geburtstag	shēngrì (生日)
+Wann hast du Geburtstag?	nǐ de shēngrì jǐ yuè jǐ hào (你的生日幾月幾號)
+Uhr (bei Uhrzeiten)	diǎn (點)
+Minute	fēn (分)
+halb (nach der Stunde)	bàn (半)
+2 Uhr	liǎng diǎn (兩點)
+Wie spät ist es?	xiànzài jǐ diǎn (現在幾點)
+Um wie viel Uhr genau?	jǐ diǎn jǐ fēn (幾點幾分)
+morgens, früh	zǎoshàng (早上)
+Vormittag	shàngwǔ (上午)
+Mittag	zhōngwǔ (中午)
+Nachmittag	xiàwǔ (下午)
+Abend	wǎnshàng (晚上)
+mitten in der Nacht	bànyè (半夜)
+aufstehen	qǐchuáng (起床)
+Zähne putzen	shuāyá (刷牙)
+duschen, baden	xǐzǎo (洗澡)
+Frühstück	zǎofàn (早飯)
+eine Mahlzeit essen	chī fàn (吃飯)
+Unterricht haben	shàngkè (上課)
+Chinesischunterricht	Zhōngwén kè (中文課)
+gehen (zu einem Ort)	qù (去)
+kommen	lái (來)
+Schule, Uni	xuéxiào (學校)
+Zuhause, Familie	jiā (家)
+nach Hause gehen	huí jiā (回家)
+zu einem Freund nach Hause gehen	qù péngyǒu jiā (去朋友家)
+Bibliothek	túshūguǎn (圖書館)
+Chinesisch lernen	xué Zhōngwén (學中文)
+schreiben	xiě (寫)
+Hausaufgaben	gōngkè (功課)
+machen, tun	zuò (做)
+kochen	zuò fàn (做飯)
+fernsehen	kàn diànshì (看電視)
+Handy	shǒujī (手機)
+am Handy sein	wán shǒujī (玩手機)
+Sport machen	yùndòng (運動)
+arbeiten	gōngzuò (工作)
+sich ausruhen	xiūxí (休息)
+schlafen	shuìjiào (睡覺)
+Um wie viel Uhr machst du was?	nǐ jǐ diǎn jǐ fēn zuò shénme (你幾點幾分做什麼)
+kaufen	mǎi (買)
+Geschenk	lǐwù (禮物)
+möchten	xiǎng (yào) (想(要))
+schenken	sòng (送)
+Zählwort allgemein, Personen	ge (個)
+sehen, lesen	kàn (看)
+Buch	shū (書)
+zwei (vor Zählwort)	liǎng (兩)
+Zählwort für Bücher	běn (本)
+Chinesisch (Sprache)	Zhōngwén (中文)
+Englisch (Sprache)	Yīngwén (英文)
+einige, ein paar	yìxiē (一些)
+Blume	huā (花)
+Zählwort für Blumen	duǒ (朵)
+und (nur zwischen Nomen)	hé (和)
+groß	dà (大)
+klein	xiǎo (小)
+Kuchen	dàngāo (蛋糕)
+Ei	dàn (蛋)
+zusammen	yìqǐ (一起)
+Partikel am Satzende (Zustimmung)	a (啊)
+diese/r/s hier	zhè (這)
+jene/r/s dort	nà (那)
+Zählwort: Sorte, Art	zhǒng (種)
+Bleistift	qiānbǐ (鉛筆)
+Stift	bǐ (筆)
+Wie ist …? Wie wär's?	zěnmeyàng (怎麼樣)
+Ding, Sachen	dōngxi (東西)
+Zählwort für Stifte	zhī (枝)
+Dollar (gesprochen)	kuài (塊)
+Geld	qián (錢)
+Dollar (geschrieben)	yuán (元)
+günstig	piányí (便宜)
+teuer	guì (貴)
+Farbe	yánsè (顏色)
+Rot (Nomen)	hóngsè (紅色)
+rot (Adjektiv)	hóng (紅)
+Weiß (Nomen)	báisè (白色)
+weiß (Adjektiv)	bái (白)
+alle, beide (vor dem Verb)	dōu (都)
+schön anzusehen	hǎokàn (好看)
+oft	chángcháng (常常)
+tragen (Kleidung)	chuān (穿)
+Kleidung	yīfu (衣服)
+Zählwort für Kleidung	jiàn (件)
+einladen	qǐng (請)
+spielen, Zeit verbringen	wán (玩)
+diese hier (Plural)	zhèxiē (這些)
+jene dort (Plural)	nàxiē (那些)
+Snack, Gebäck	diǎnxīn (點心)
+Dessert	tiándiǎn (甜點)
+süß (Geschmack)	tián (甜)
+fröhlich	kāixīn (開心)
+glücklich	kuàilè (快樂)
+alt (Gegenstand)	jiù (舊)
+Obst	shuǐguǒ (水果)
+Bubble Tea	zhēnzhū nǎichá (珍珠奶茶)
+Kaffee	kāfēi (咖啡)
+oder (in Fragen)	háishì (還是)
+Wetter	tiānqì (天氣)
+sehr, so (umgangssprachlich vor Adjektiven)	hǎo (好)
+heiß	rè (熱)
+kalt	lěng (冷)
+Getränk	yǐnliào (飲料)
+hungrig	è (餓)
+durstig	kě (渴)
+ein bisschen	yìdiǎn(r) (一點(兒))
+Restaurant	cāntīng / fànguǎn (餐廳 / 飯館)
+Zählwort für Restaurants und Läden	jiā (家)
+zu, allzu	tài (太)
+viel	duō (多)
+wenig	shǎo (少)
+Nudeln	miàn (麵)
+Reis, Mahlzeit	fàn (飯)
+lecker (Essen)	hǎochī (好吃)
+lecker (Getränk)	hǎohē (好喝)
+zu teuer!	tài guì le (太貴了)
+am meisten	zuì (最)
+verkaufen	mài (賣)
+Rindfleischnudeln	niúròu miàn (牛肉麵)
+bestellen (im Restaurant)	diǎn (點)
+Schüssel; Zählwort für Schüsseln	wǎn (碗)
+Zählwort für Tassen, Becher	bēi (杯)
+Tasse, Becher	bēizi (杯子)
+Flasche	píngzi (瓶子)
+Zählwort für Flaschen	píng (瓶)
+weiblich	nǚ (女)
+männlich	nán (男)
+Zählwort für Personen (höflich)	wèi (位)
+Schwarztee	hóngchá (紅茶)
+Grüntee	lǜchá (綠茶)
+Grün (Nomen)	lǜsè (綠色)
+grün (Adjektiv)	lǜ (綠)
+geben	gěi (給)
+Bitte geben Sie mir …	qǐng gěi wǒ … (請給我……)
+insgesamt	yígòng (一共)
+wie viel	duōshǎo (多少)
+Wie viel kostet das insgesamt?	yígòng duōshǎo qián (一共多少錢)
+Wechselgeld geben	zhǎoqián (找錢)
+über 100 Dollar (mehr als)	yì bǎi duō kuài qián (一百多塊錢)
+Sommer	xiàtiān (夏天)
+Frühling	chūntiān (春天)
+Herbst	qiūtiān (秋天)
+Winter	dōngtiān (冬天)
+Laden, Geschäft	diàn / shāngdiàn (店 / 商店)
+Saft	guǒzhī (果汁)
+Milch	niúnǎi (牛奶)
+manche, einige davon	yǒude (有的)
+jede/r/s	měi (每)
+jeden Tag	měi tiān (每天)
+Land	guójiā (國家)
+Zählwort für Zeitungen	fèn (份)
+Zeitung	bào (報)
+Zählwort für Paare (Schuhe)	shuāng (雙)
+Schuhe	xiézi (鞋子)
+Zählwort für Tiere (z. B. Vögel)	zhī (隻)
+Vogel	xiǎoniǎo (小鳥)
+Zählwort für Fahrzeuge	liàng (輛)
+Auto, Fahrzeug	chē (車)
+Zählwort für Dosen	guàn (罐)
+Bier	píjiǔ (啤酒)
+Alkohol, Schnaps	jiǔ (酒)
+Zählwort für Handys	zhī (支)
+Jahreszeit	jìjié (季節)
+Regenzeit	yǔjì (雨季)
+Trockenzeit	gānjì (乾季)
+regnen	xiàyǔ (下雨)
+schneien	xiàxuě (下雪)
+Sonne	tàiyáng (太陽)
+Strand, Meer	hǎibiān (海邊)
+Blätter (am Baum)	shùyè (樹葉)
+rot werden	biàn hóng (變紅)
+gelb werden	biàn huáng (變黃)
+blühen, öffnen	kāi (開)
+dick (Kleidung)	hòu (厚)
+Jacke	wàitào (外套)
+lange (Zeit)	hěn jiǔ (很久)
+trocken	gān (乾)
+Landschaft	fēngjǐng (風景)
+schön (Landschaft)	měi (美)
+angenehm	shūfu (舒服)
+finden, meinen	juéde (覺得)
+weder kalt noch heiß	bù lěng yě bú rè (不冷也不熱)
+Guten Morgen	zǎo ān (早安)
+Gute Nacht	wǎn ān (晚安)
+Freut mich (dich kennenzulernen)	hěn gāoxìng rènshì nǐ (很高興認識你)
+Danke	xièxie (謝謝)
+Gern geschehen	bú kèqì (不客氣)
+Entschuldigung	duìbùqǐ (對不起)
+sorry, peinlich	bù hǎoyìsi (不好意思)
+macht nichts	méi guānxì (沒關係)
+kein Problem	méi wèntí (沒問題)
+Auf Wiedersehen	zàijiàn (再見)
+Tschüss	bàibài (拜拜)
+Bitte noch mal sagen	qǐng zài shuō yí cì (請再說一次)
+hören	tīng (聽)
+Ich verstehe nicht (beim Hören)	wǒ tīng bù dǒng (我聽不懂)
+können (gelernt)	huì (會)
+Kannst du Englisch?	nǐ huì shuō Yīngwén ma (你會說英文嗎)
+Familie (Angehörige)	jiārén (家人)
+großer Bruder	gēge (哥哥)
+kleiner Bruder	dìdi (弟弟)
+große Schwester	jiějie (姊姊)
+kleine Schwester	mèimei (妹妹)
+Wasser	shuǐ (水)
+scharf	là (辣)
+nicht scharf, bitte	bú yào là (不要辣)
+zum Mitnehmen	wàidài (外帶)
+hier essen (im Laden)	nèiyòng (內用)
+zahlen, bitte	jiézhàng (結帳)
+Ich will das hier	wǒ yào zhège (我要這個)
+Ich will das nicht	wǒ bú yào (我不要)
+Wie viel kostet das?	duōshǎo qián (多少錢)
+etwas billiger?	piányí yìdiǎn (便宜一點)
+Gibt es …? Habt ihr …?	yǒu méiyǒu (有沒有)
+noch, außerdem	hái (還)
+Bank	yínháng (銀行)</script>
+<script>
+"use strict";
+/* ---------- Daten ---------- */
+const CJK = /[\u3400-\u9fff]/;
+const V = document.getElementById('vocab').textContent.split(/\r?\n/).filter(l => l.trim()).map(line => {
+  const [de, rest] = line.split('\t');
+  const i = rest.search(/\(\s*[\u3400-\u9fff]/);
+  return { id: line, de: de.trim(), py: rest.slice(0, i).trim(), hz: rest.slice(i).trim().slice(1, -1) };
+});
+const SECTIONS = (() => {
+  const n = Math.max(1, Math.round(V.length / 30)), out = [];
+  for (let i = 0; i < n; i++) {
+    const a = Math.round(i * V.length / n), b = Math.round((i + 1) * V.length / n);
+    out.push({ name: `Abschnitt ${i + 1}`, info: `${a + 1}–${b}`, items: V.slice(a, b) });
+  }
+  return out;
+})();
+
+/* ---------- Speicher ---------- */
+const KEY = 'chinesisch-trainer-v1';
+const DEF = { dir: 'de', hz: true, tones: false };
+let store = { p: {}, s: { ...DEF } };
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) store = { p: x.p || {}, s: { ...DEF, ...x.s } }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+// l: 0 neu/angefangen, 1 fast gelernt, 2 gelernt; w: zuletzt falsch; s: schon gesehen
+const prog = v => store.p[v.id] || { l: 0, w: false, s: false };
+
+/* ---------- Hilfen ---------- */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const zh = v => `<span>${esc(v.py)}</span>` + (store.s.hz ? ` <span class="hz">${esc(v.hz)}</span>` : '');
+const de = v => `<span>${esc(v.de)}</span>`;
+const prompt_ = v => store.s.dir === 'de' ? de(v) : zh(v);
+const answer_ = v => store.s.dir === 'de' ? zh(v) : de(v);
+
+/* ---------- Aussprache ---------- */
+let voice = null;
+function findVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const all = speechSynthesis.getVoices();
+  const lang = v => v.lang.replace('_', '-').toLowerCase();
+  voice = all.find(v => lang(v) === 'zh-tw') || all.find(v => lang(v).startsWith('zh') && !lang(v).includes('hk')) || null;
+  document.body.classList.toggle('tts', !!voice);
+}
+if ('speechSynthesis' in window) { findVoice(); speechSynthesis.onvoiceschanged = findVoice; }
+const sayBtn = v => `<button class="say" data-say="${V.indexOf(v)}" title="Vorlesen" aria-label="Vorlesen">🔊</button>`;
+function say(v) {
+  if (!voice) return;
+  let t = v.hz.replace(/…/g, '').replace(/[()]/g, '');
+  if (v.hz.startsWith('他 /')) t = '他'; else t = t.replace(/\s*\/\s*/g, '，');
+  const u = new SpeechSynthesisUtterance(t);
+  u.voice = voice; u.lang = 'zh-TW'; u.rate = .85;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ---------- Antworten prüfen ---------- */
+// "(x)" ist freiwillig, "/" trennt Fassungen
+function variants(s) {
+  const out = [];
+  for (const part of s.split('/')) {
+    out.push(part.replace(/[()]/g, ''));
+    out.push(part.replace(/\([^()]*\)/g, ''));
+  }
+  return out;
+}
+const hzNorm = s => [...s].filter(c => CJK.test(c)).join('');
+const TONE = { '\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4 };
+const pyClean = s => s.toLowerCase().normalize('NFC').replace(/u:/g, 'ü').replace(/v/g, 'ü').normalize('NFD');
+// Buchstaben ohne Töne (ü bleibt erhalten)
+const pyBase = s => pyClean(s).replace(/[\u0304\u0301\u030c\u0300]/g, '').normalize('NFC').replace(/[^a-zü]/g, '');
+function syllables(py) {
+  const out = [];
+  for (const word of pyClean(py).split(/[\s'’]+/)) {
+    let base = '', tones = [];
+    for (const c of word) {
+      if (TONE[c]) tones[base.length - 1] = TONE[c];
+      else if (c === '\u0308') base = base.slice(0, -1) + 'ü';
+      else if (/[a-z]/.test(c)) base += c;
+    }
+    const re = /(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[aeiouü]+(?:ng(?![aeiouü])|n(?![aeiouü])|r(?![aeiouü]))?/g;
+    let m, end = 0; const found = [];
+    while ((m = re.exec(base))) { found.push([m.index, re.lastIndex]); end = re.lastIndex; }
+    if (found.length && end < base.length) found[found.length - 1][1] = base.length;
+    for (const [a, b] of found) out.push({ len: b - a, tone: tones.slice(a, b).find(Boolean) || 5 });
+  }
+  return out;
+}
+function tonesOk(input, target) {
+  const sy = syllables(target);
+  const c = pyClean(input);
+  if (/[0-9]/.test(c)) {
+    const nums = []; let n = 0;
+    for (const ch of c.normalize('NFC')) {
+      if (/[0-9]/.test(ch)) nums.push({ at: n, t: +ch || 5 });
+      else if (/[a-zü]/.test(ch.normalize('NFD')[0])) n++;
+    }
+    let pos = 0;
+    return sy.every(s => {
+      const a = pos, b = pos += s.len;
+      const hit = nums.filter(x => x.at > a && x.at <= b);
+      return hit.length ? hit.every(x => x.t === s.tone) : s.tone === 5;
+    });
+  }
+  const marks = x => pyClean(x).replace(/[^a-z\u0300-\u036f]/g, '').normalize('NFC');
+  return marks(input) === marks(target);
+}
+// Ergebnis: {ok, toneMiss}
+function checkZh(input, v) {
+  const h = hzNorm(input);
+  if (h) return { ok: variants(v.hz).some(x => hzNorm(x) === h) };
+  const b = pyBase(input);
+  if (!b) return { ok: false };
+  const hits = variants(v.py).filter(x => pyBase(x) === b);
+  if (!hits.length) return { ok: false };
+  if (hits.some(x => tonesOk(input, x))) return { ok: true };
+  return { ok: !store.s.tones, toneMiss: true };
+}
+const deNorm = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
+function deAnswers(v) {
+  let forms = [v.de];
+  if (/\/r\/s/.test(v.de)) forms = ['', 'r', 's'].map(e => v.de.replace('/r/s', e));
+  const out = new Set([deNorm(v.de)]);
+  for (let f of forms) {
+    f = f.replace(/([A-Za-zÄÖÜäöüß]+)\/in\b/g, '$1, $1in');
+    const bare = f.replace(/\([^()]*\)/g, '');
+    for (const x of [f, f.replace(/[()]/g, ''), bare, ...bare.split(/[,\/;?]/)]) {
+      const n = deNorm(x); if (n) out.add(n);
+    }
+  }
+  return [...out];
+}
+function distance(a, b) {
+  let prev = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] !== b[j - 1]));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function checkDe(input, v) {
+  const n = deNorm(input);
+  if (!n) return { ok: false };
+  const acc = deAnswers(v);
+  if (acc.includes(n)) return { ok: true };
+  if (V.some(o => o !== v && deAnswers(o).includes(n))) return { ok: false }; // anderes Wort, kein Tippfehler
+  return { ok: acc.some(a => !/\d/.test(a) && a.length >= 4 && distance(a, n) <= (a.length >= 9 ? 2 : 1)) };
+}
+const check = (input, v) => store.s.dir === 'de' ? checkZh(input, v) : checkDe(input, v);
+
+/* ---------- Falsche Auswahlantworten ---------- */
+// Wörter mit (fast) gleicher Bedeutung: nie zusammen zur Auswahl
+const SIMILAR = ['你好 喂 早安', '好 很 太', '漂亮 好看 美 帥 可愛', '開心 快樂', '再見 拜拜 晚安', '對不起 不好意思', '沒關係 沒問題 不客氣',
+  '二 兩 兩點', '塊 元 錢', '能 會', '知道 懂', '喜歡 愛', '不 沒有 不對 不要 我不要', '要 想(要) 我要這個', '大 高', '送 給', '店 / 商店 餐廳 / 飯館 家',
+  '吃 吃飯', '飯 早飯', '甜點 點心', '舊 很久', '酒 啤酒', '紅色 紅', '白色 白', '綠色 綠', '多少 多少錢 一共多少錢 幾', '便宜 便宜一點', '也 還 和 一起',
+  '中文 中文課 學中文', '學 學中文', '杯 杯子', '瓶 瓶子', '家 回家', '說 請再說一次', '乾 乾季', '衣服 外套'];
+const groups = v => SIMILAR.map((g, i) => (' ' + g + ' ').includes(' ' + v.hz + ' ') ? i : -1).filter(i => i >= 0);
+const meanings = v => v.de.replace(/\([^()]*\)/g, '').split(/[,\/;]/).map(deNorm).filter(x => x.length > 2);
+function clash(a, b) {
+  if (a.hz === b.hz || a.py.toLowerCase() === b.py.toLowerCase() || a.de === b.de) return true;
+  const gb = groups(b);
+  if (groups(a).some(i => gb.includes(i))) return true;
+  const mb = meanings(b);
+  return meanings(a).some(m => mb.includes(m));
+}
+const isSentence = v => /[?!]|Ich |Mir /.test(v.de) || v.py.split(' ').length >= 3;
+const kind = v => /^Zählwort|; Zählwort/.test(v.de) ? 'z' : /^\d|^zwei |^2 /.test(v.de) ? 'n' : /\?/.test(v.de) ? 'q' : /tag$|^Sommer|^Frühling|^Herbst|^Winter/.test(v.de) ? 't' : '';
+function options(v) {
+  const scored = shuffle(V).filter(o => !clash(v, o)).map(o => ({
+    o, s: (isSentence(o) === isSentence(v) ? 100 : 0) + (kind(o) === kind(v) ? 20 : 0) - Math.min(9, Math.abs(hzNorm(o.hz).length - hzNorm(v.hz).length) * 3) + Math.random() * 8
+  })).sort((a, b) => b.s - a.s);
+  const out = [];
+  for (const { o } of scored) { if (!out.some(x => clash(x, o))) out.push(o); if (out.length === 3) break; }
+  return shuffle([v, ...out]);
+}
+
+/* ---------- Ansichten ---------- */
+let view = 'home', sess = null, deck = null;
+const pool = key => key === 'all' ? V : key === 'hard' ? V.filter(v => prog(v).w) : SECTIONS[key].items;
+const title = key => key === 'all' ? 'Alle' : key === 'hard' ? 'Schwierige' : SECTIONS[key].name;
+
+function home() {
+  view = 'home'; sess = deck = null;
+  const sec = (key, info) => {
+    const items = pool(key), n = items.length;
+    const g = items.filter(v => prog(v).l === 2).length, m = items.filter(v => prog(v).l === 1).length;
+    const pc = x => n ? x / n * 100 : 0;
+    return `<div class="sec"><h2><span>${title(key)}</span><small>${info}</small></h2>
+      <div class="bar" title="${g} gelernt, ${m} fast gelernt, ${n - g - m} neu"><i class="g" style="width:${pc(g)}%"></i><i class="m" style="width:${pc(m)}%"></i></div>
+      <div class="row"><button class="primary" data-a="learn" data-k="${key}" ${n ? '' : 'disabled'}>Lernen</button><button data-a="cards" data-k="${key}" ${n ? '' : 'disabled'}>Karteikarten</button>
+      <small style="color:var(--mut)">${g} gelernt · ${m} fast · ${n - g - m} neu</small></div></div>`;
+  };
+  const s = store.s;
+  app.innerHTML = `<h1>Chinesisch-Vokabeln</h1>
+    <div class="sec">
+      <label>Richtung <select id="dir"><option value="de">Deutsch → Chinesisch</option><option value="zh">Chinesisch → Deutsch</option></select></label>
+      <label>Schriftzeichen anzeigen <input type="checkbox" id="hz" ${s.hz ? 'checked' : ''}></label>
+      <label>Töne müssen stimmen <input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></label>
+    </div>
+    ${sec('all', V.length + ' Vokabeln')}${sec('hard', pool('hard').length + ' Vokabeln')}
+    ${SECTIONS.map((x, i) => sec(i, x.info)).join('')}
+    <button data-a="reset">Fortschritt zurücksetzen</button>`;
+  $('#dir').value = s.dir;
+  $('#dir').onchange = e => { s.dir = e.target.value; save(); };
+  $('#hz').onchange = e => { s.hz = e.target.checked; save(); };
+  $('#tones').onchange = e => { s.tones = e.target.checked; save(); };
+}
+
+/* ---------- Lernmodus ---------- */
+function startLearn(key, review) {
+  sess = { key, review: !!review, rest: review ? shuffle(pool(key)) : null, items: pool(key).slice(), seen: new Set() };
+  nextRound();
+}
+const firstType = v => V.indexOf(v) % 3 === 0 ? 'choice' : 'card';
+// Fortschritt über alles, nicht nur über die laufende Runde
+function progressHead() {
+  const items = sess.items, n = items.length;
+  const g = items.filter(v => prog(v).l === 2).length, m = items.filter(v => prog(v).l === 1).length;
+  const r = sess.seen.size;
+  return sess.review
+    ? `<div class="bar"><i class="g" style="width:${r / n * 100}%"></i></div><small>${r} von ${n} wiederholt</small>`
+    : `<div class="bar"><i class="g" style="width:${g / n * 100}%"></i><i class="m" style="width:${m / n * 100}%"></i></div><small>${g} von ${n} gelernt · ${m} fast gelernt · ${n - g - m} offen</small>`;
+}
+function nextRound() {
+  let list;
+  if (sess.review) {
+    if (!sess.rest.length) { sess.rest = shuffle(pool(sess.key)); sess.seen = new Set(); }
+    list = sess.rest.splice(0, 7);
+  } else {
+    const open = pool(sess.key).filter(v => prog(v).l < 2);
+    const rank = v => prog(v).w ? 0 : prog(v).s ? 1 : 2;
+    list = open.slice().sort((a, b) => rank(a) - rank(b)).slice(0, 7);
+  }
+  if (!list.length) return done();
+  sess.round = list;
+  sess.queue = shuffle(list).map(v => ({ v, type: sess.review || prog(v).l >= 1 ? 'type' : firstType(v) }));
+  sess.missed = new Set();
+  question();
+}
+function question() {
+  view = 'q';
+  const q = sess.queue[0];
+  if (!q) return summary();
+  sess.cur = q; sess.state = 'ask';
+  q.opts = q.type === 'choice' ? options(q.v) : null;
+  app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${title(sess.key)}</span></div>
+    <div class="prog" id="prog">${progressHead()}</div>
+    <div class="q">${prompt_(q.v)}</div>
+    <div id="answers">${q.type === 'card'
+      ? '<div class="row center"><button class="primary" data-a="reveal">Umdrehen</button></div><p class="hint">Erst selbst überlegen, dann umdrehen (Leertaste)</p>'
+      : q.type === 'choice'
+      ? q.opts.map((o, i) => `<button class="opt" data-a="pick" data-i="${i}"><kbd>${i + 1}</kbd>${answer_(o)}</button>`).join('')
+      : `<input class="text" id="in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${store.s.dir === 'de' ? 'Pinyin oder Schriftzeichen' : 'Auf Deutsch'}"><button class="primary" data-a="check">Prüfen</button>`}</div>
+    <div id="after">${q.type === 'card' ? '' : '<p><button data-a="dunno">Weiß ich nicht</button></p>'}</div>`;
+  window.scrollTo(0, 0);
+  if (q.type === 'type') $('#in').focus();
+}
+function reveal() {
+  if (sess.state !== 'ask' || sess.cur.type !== 'card') return;
+  sess.state = 'flipped';
+  const v = sess.cur.v;
+  $('#answers').innerHTML = '';
+  $('#after').innerHTML = `<div class="fb plain"><div class="de">${esc(v.de)}</div><div class="py">${esc(v.py)}</div><div class="hz">${esc(v.hz)}</div>${sayBtn(v)}</div>
+    <div class="row center"><button data-a="no">1 · Nicht gewusst</button><button class="primary" data-a="yes">2 · Gewusst</button></div>`;
+}
+function rate(ok) { if (sess.state === 'flipped') { grade(ok); question(); } }
+function grade(ok, toneMiss) {
+  const q = sess.cur, v = q.v;
+  const before = { ...prog(v) };
+  const firstTry = !sess.missed.has(v);
+  sess.undo = { before, hadMiss: !firstTry };
+  apply(v, ok, before, firstTry);
+  sess.queue.shift();
+  sess.seen.add(v);
+  sess.state = ok ? 'right' : 'wrong';
+  if (!ok) { sess.missed.add(v); sess.requeued = { v, type: prog(v).l >= 1 ? 'type' : firstType(v) }; sess.queue.push(sess.requeued); }
+  if (q.type !== 'card') { feedback(ok, toneMiss); $('#prog').innerHTML = progressHead(); }
+}
+function apply(v, ok, before, firstTry) {
+  store.p[v.id] = ok
+    ? { l: Math.min(2, before.l + 1), w: firstTry ? false : before.w, s: true }
+    : { l: Math.max(0, before.l - 1), w: true, s: true };
+  save();
+}
+function feedback(ok, toneMiss) {
+  const q = sess.cur, v = q.v;
+  const input = $('#in');
+  if (q.type === 'type') { input.disabled = true; $('[data-a=check]').remove(); }
+  else document.querySelectorAll('.opt').forEach((b, i) => {
+    b.disabled = true;
+    if (q.opts[i] === v) b.classList.add('right'); else if (i === q.picked) b.classList.add('wrong');
+  });
+  const copy = !ok && q.type === 'type';
+  $('#after').innerHTML = `<div class="fb ${ok ? '' : 'no'}">
+      <div>${ok ? 'Richtig!' : 'Falsch. Richtig ist:'}</div>
+      <div class="de">${esc(v.de)}</div><div class="py">${esc(v.py)}</div><div class="hz">${esc(v.hz)}</div>
+      ${toneMiss ? `<div class="tone">⚠️ Achte auf die Töne: <b>${esc(v.py)}</b></div>` : ''}
+      ${sayBtn(v)}
+    </div>
+    ${copy ? `<input class="text" id="copy" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Einmal abschreiben"><p id="copyhint" class="hint"></p>` : ''}
+    <div class="row center"><button class="primary" data-a="next">Weiter</button>${ok ? '' : '<button data-a="override">War doch richtig</button>'}</div>`;
+  if (copy) $('#copy').focus(); else if (input) input.blur();
+  $('#after').scrollIntoView({ block: 'nearest' });
+}
+function next() {
+  const c = $('#copy');
+  if (c && !check(c.value, sess.cur.v).ok) { $('#copyhint').textContent = 'Schreib die richtige Antwort einmal ab.'; c.focus(); return; }
+  question();
+}
+function override() {
+  if (sess.state !== 'wrong') return;
+  const v = sess.cur.v, u = sess.undo;
+  apply(v, true, u.before, !u.hadMiss);
+  if (!u.hadMiss) sess.missed.delete(v);
+  sess.queue = sess.queue.filter(x => x !== sess.requeued);
+  question();
+}
+function summary() {
+  view = 'summary';
+  const items = pool(sess.key);
+  const allDone = sess.key !== 'hard' && items.every(v => prog(v).l === 2);
+  const more = sess.review || items.some(v => prog(v).l < 2);
+  app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${title(sess.key)}</span></div>
+    <h1>Runde geschafft</h1>
+    <div class="prog">${progressHead()}</div>
+    <ul class="list">${sess.round.map(v => `<li>${sess.missed.has(v) ? '✗' : '✓'} ${esc(v.de)} – ${esc(v.py)} <span class="hz">${esc(v.hz)}</span><br><small>${['neu', 'fast gelernt', 'gelernt'][prog(v).l]}</small></li>`).join('')}</ul>
+    ${allDone && !sess.review ? '<p><b>Alles in diesem Abschnitt gelernt.</b></p>' : ''}
+    <div class="row">${more ? '<button class="primary" data-a="round">Weiter</button>' : '<button class="primary" data-a="review">Gemischt wiederholen</button>'}</div>`;
+  window.scrollTo(0, 0);
+}
+function done() {
+  view = 'done';
+  app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span>${title(sess.key)}</span></div>
+    <h1>Alles gelernt 🎉</h1>
+    <div class="row">${pool(sess.key).length ? '<button class="primary" data-a="review">Gemischt wiederholen</button>' : ''}</div>`;
+}
+
+/* ---------- Karteikarten ---------- */
+function startCards(key) {
+  view = 'cards';
+  deck = { key, list: pool(key).slice(), i: 0, back: false };
+  app.innerHTML = `<div class="top"><button data-a="home">← Start</button><span id="pos"></span><button data-a="mix">Mischen</button></div>
+    <div class="card" id="card"></div>
+    <div class="row center"><button data-a="prev">←</button><button data-a="flip">Umdrehen</button><span id="cardsay"></span><button data-a="fwd">→</button></div>
+    <p class="hint">Antippen oder Leertaste dreht um · Wischen oder Pfeiltasten blättern</p>`;
+  const c = $('#card');
+  let start = null;
+  c.onpointerdown = e => { start = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
+  c.onpointercancel = () => { start = null; };
+  c.onpointerup = e => {
+    if (!start) return;
+    const dx = e.clientX - start[0], dy = e.clientY - start[1];
+    start = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) flip();
+  };
+  card();
+}
+function card() {
+  const v = deck.list[deck.i];
+  $('#pos').textContent = `${deck.i + 1} / ${deck.list.length}`;
+  $('#card').innerHTML = `<div class="face">${deck.back ? answer_(v) : prompt_(v)}</div>`;
+  $('#cardsay').innerHTML = sayBtn(v);
+}
+function move(d) { deck.i = (deck.i + d + deck.list.length) % deck.list.length; deck.back = false; card(); }
+function flip() { deck.back = !deck.back; card(); }
+
+/* ---------- Bedienung ---------- */
+function pick(i) {
+  if (sess.state !== 'ask' || !sess.cur.opts || !sess.cur.opts[i]) return;
+  sess.cur.picked = i;
+  grade(sess.cur.opts[i] === sess.cur.v);
+}
+function submit() {
+  if (sess.state !== 'ask') return;
+  const val = $('#in').value;
+  if (!val.trim()) return;
+  const r = check(val, sess.cur.v);
+  grade(r.ok, r.toneMiss);
+}
+function dunno() { if (sess.state === 'ask') grade(false); }
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  b.blur();
+  if (b.dataset.say !== undefined) return say(V[+b.dataset.say]);
+  const k = b.dataset.k && (isNaN(b.dataset.k) ? b.dataset.k : +b.dataset.k);
+  const a = b.dataset.a;
+  if (a === 'home') home();
+  else if (a === 'learn') startLearn(k);
+  else if (a === 'cards') startCards(k);
+  else if (a === 'reset') { if (confirm('Wirklich den ganzen Fortschritt löschen?')) { store.p = {}; save(); home(); } }
+  else if (a === 'pick') pick(+b.dataset.i);
+  else if (a === 'check') submit();
+  else if (a === 'dunno') dunno();
+  else if (a === 'reveal') reveal();
+  else if (a === 'yes') rate(true);
+  else if (a === 'no') rate(false);
+  else if (a === 'next') next();
+  else if (a === 'override') override();
+  else if (a === 'round') nextRound();
+  else if (a === 'review') startLearn(sess.key, true);
+  else if (a === 'mix') { deck.list = shuffle(deck.list); deck.i = 0; deck.back = false; card(); }
+  else if (a === 'prev') move(-1);
+  else if (a === 'fwd') move(1);
+  else if (a === 'flip') flip();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.isComposing || e.keyCode === 229 || e.metaKey || e.ctrlKey || e.altKey) return; // chinesische Eingabe nicht stören
+  if (e.key === 'Escape' && view !== 'home') return home();
+  const onButton = e.target.tagName === 'BUTTON';
+  if (view === 'q' && sess.cur.type === 'card') {
+    if ((e.key === ' ' || e.key === 'Enter') && !onButton) { e.preventDefault(); if (!e.repeat) reveal(); }
+    else if (e.key === '1') rate(false);
+    else if (e.key === '2') rate(true);
+  } else if (view === 'q') {
+    if (e.key === 'Enter' && !onButton) {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (sess.state !== 'ask') next(); else if (sess.cur.type === 'type') submit();
+    } else if (sess.state === 'ask' && sess.cur.type === 'choice' && /^[1-4]$/.test(e.key)) pick(+e.key - 1);
+  } else if (view === 'summary' && e.key === 'Enter' && !onButton) {
+    e.preventDefault();
+    if (!e.repeat) $('[data-a=round],[data-a=review]').click();
+  } else if (view === 'cards') {
+    if (e.key === 'ArrowRight') move(1);
+    else if (e.key === 'ArrowLeft') move(-1);
+    else if (e.key === ' ' && !onButton) { e.preventDefault(); flip(); }
+  }
+});
+home();
+</script>
+</body>
+</html>
