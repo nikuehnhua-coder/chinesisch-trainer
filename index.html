@@ -414,7 +414,7 @@ const EXAMS = (() => {
 
 /* ---------- Speicher ---------- */
 const KEY = 'chinesisch-trainer-v1';
-const DEF = { dir: 'de', hz: true, tones: false };
+const DEF = { dir: 'de', hz: true, tones: false, nuts: 3 };
 let store = { p: {}, s: { ...DEF }, x: {} }; // x: Stand der Prüfungen
 try { const x = JSON.parse(localStorage.getItem(KEY)); if (x) store = { p: x.p || {}, s: { ...DEF, ...x.s }, x: x.x || {} }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
@@ -585,8 +585,8 @@ function options(v) {
 
 /* ---------- Ansichten ---------- */
 let view = 'home', sess = null, deck = null;
-const pool = key => key === 'all' ? V : V.filter(v => prog(v).w);
-const title = key => key === 'all' ? 'Alle' : 'Schwierige';
+const pool = key => key === 'all' ? V : key === 'nuts' ? V.filter(v => prog(v).f >= store.s.nuts) : V.filter(v => prog(v).w);
+const title = key => key === 'all' ? 'Alle' : key === 'nuts' ? 'Harte Nüsse' : 'Schwierige';
 
 function home() {
   view = 'home'; sess = deck = null;
@@ -608,6 +608,8 @@ function home() {
     </div>
     <p class="hint">Neu → Gesehen → Angekratzt → Halb drin → Fast sicher → Sitzt<br>Höher geht es nur mit Abstand: nach 10 Min., 4 Std. und 20 Std., ab „Angekratzt“ nur durch Schreiben.</p>
     ${sec('all', V.length + ' Vokabeln')}${sec('hard', pool('hard').length + ' Vokabeln')}
+    ${sec('nuts', pool('nuts').length + ' Vokabeln')}
+    <label>Harte Nuss ab <select id="nuts">${[2, 3, 5, 10].map(n => `<option value="${n}">${n}× nicht gewusst</option>`).join('')}</select></label>
     <h1>Prüfungen</h1>
     ${EXAMS.map((list, i) => {
       const x = store.x[i] || {}, open = x.q && x.q.length;
@@ -618,6 +620,8 @@ function home() {
     }).join('')}
     <button data-a="reset">Fortschritt zurücksetzen</button>`;
   $('#dir').value = s.dir;
+  $('#nuts').value = s.nuts;
+  $('#nuts').onchange = e => { s.nuts = +e.target.value; save(); home(); };
   $('#dir').onchange = e => { s.dir = e.target.value; save(); };
   $('#hz').onchange = e => { s.hz = e.target.checked; save(); };
   $('#tones').onchange = e => { s.tones = e.target.checked; save(); };
@@ -714,16 +718,16 @@ function grade(ok, toneMiss) {
 function apply(v, ok, before, firstTry) {
   if (ok) {
     const up = before.l < TOP && !wait(before);
-    store.p[v.id] = { l: before.l + (up ? 1 : 0), w: firstTry ? false : before.w, s: true, t: up ? Date.now() : before.t };
+    store.p[v.id] = { l: before.l + (up ? 1 : 0), w: firstTry ? false : before.w, s: true, t: up ? Date.now() : before.t, f: before.f || 0 }; // f: wie oft nicht gewusst
   } else {
-    store.p[v.id] = { l: Math.max(0, before.l - 2), w: true, s: true, t: Date.now() };
+    store.p[v.id] = { l: Math.max(0, before.l - 2), w: true, s: true, t: Date.now(), f: (before.f || 0) + 1 };
   }
   save();
 }
 // Stufe nach der Antwort und wann es frühestens weitergeht
 function levelNote(v) {
   const p = prog(v), w = wait(p);
-  return `Stufe: <b>${label(v)}</b>${w ? ` · Aufstieg frühestens in ${span(w)}` : ''}`;
+  return `${p.f ? p.f + '× nicht gewusst · ' : ''}Stufe: <b>${label(v)}</b>${w ? ` · Aufstieg frühestens in ${span(w)}` : ''}`;
 }
 function feedback(ok, toneMiss) {
   const q = sess.cur, v = q.v;
@@ -860,7 +864,7 @@ app.addEventListener('click', e => {
   const k = b.dataset.k && (isNaN(b.dataset.k) ? b.dataset.k : +b.dataset.k);
   const a = b.dataset.a;
   if (a === 'home') home();
-  else if (a === 'learn') startLearn(k);
+  else if (a === 'learn') startLearn(k, k === 'nuts'); // Nüsse: alle abfragen, auch wenn sie schon sitzen
   else if (a === 'cards') startCards(k);
   else if (a === 'reset') { if (confirm('Wirklich den ganzen Fortschritt löschen?')) { store.p = {}; store.x = {}; save(); home(); } }
   else if (a === 'pick') pick(+b.dataset.i);
