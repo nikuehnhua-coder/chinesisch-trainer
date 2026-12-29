@@ -887,8 +887,7 @@ document.addEventListener('keydown', e => {
   const onButton = e.target.tagName === 'BUTTON';
   if (view === 'q' && sess.cur.type === 'card') {
     if ((e.key === ' ' || e.key === 'Enter') && !onButton) { e.preventDefault(); if (!e.repeat) reveal(); }
-    else if (e.key === '1') rate(false);
-    else if (e.key === '2') rate(true);
+    else if (e.key === '1' || e.key === '2') { e.preventDefault(); if (!e.repeat) rate(e.key === '2'); } // Ziffer nicht ins nächste Textfeld schreiben
   } else if (view === 'q') {
     if (e.key === 'Enter' && !onButton) {
       e.preventDefault();
