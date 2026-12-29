@@ -429,7 +429,7 @@ const span = ms => ms < HOUR ? `${Math.ceil(ms / MIN)} Min.` : `${Math.ceil(ms /
 const label = v => { const p = prog(v); return p.l === 0 && p.s ? 'Gesehen' : LEVEL[p.l]; };
 const SHOWN = [['Sitzt', 'l4'], ['Fast sicher', 'l3'], ['Halb drin', 'l2'], ['Angekratzt', 'l1'], ['Gesehen', 'l0'], ['Neu', '']];
 const count = (items, name) => items.filter(v => label(v) === name).length;
-const bar = items => `<div class="bar">${SHOWN.slice(0, -1).reverse().map(([name, c]) => `<i class="${c}" style="width:${items.length ? count(items, name) / items.length * 100 : 0}%"></i>`).join('')}</div>`;
+const bar = items => `<div class="bar">${SHOWN.slice(0, -1).map(([name, c]) => `<i class="${c}" style="width:${items.length ? count(items, name) / items.length * 100 : 0}%"></i>`).join('')}</div>`;
 const tally = items => SHOWN.map(([name]) => `${count(items, name)} ${name.toLowerCase()}`).join(' · ');
 
 /* ---------- Hilfen ---------- */
