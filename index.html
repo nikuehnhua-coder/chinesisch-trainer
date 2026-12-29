@@ -24,7 +24,7 @@ button:disabled{opacity:.4;cursor:default}
 .sec h2 small{font-weight:400;color:var(--mut)}
 .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:12px}
 .bar i{display:block;height:100%}
-.g{background:var(--ok)}.l1{background:#d0533f}.l2{background:#e8913a}.l3{background:#d9c23c}.l4{background:var(--ok)}
+.g{background:var(--ok)}.l0{background:#8f887c}.l1{background:#d0533f}.l2{background:#e8913a}.l3{background:#d9c23c}.l4{background:var(--ok)}
 label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
 select{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px}
 input[type=checkbox]{width:22px;height:22px}
@@ -425,9 +425,12 @@ const GAP = [0, 10 * MIN, 4 * HOUR, 20 * HOUR]; // so lange muss seit dem letzte
 const prog = v => store.p[v.id] || { l: 0, w: false, s: false };
 const wait = p => p.l === 0 || p.l >= TOP ? 0 : Math.max(0, (p.t || 0) + GAP[p.l] - Date.now());
 const span = ms => ms < HOUR ? `${Math.ceil(ms / MIN)} Min.` : `${Math.ceil(ms / HOUR)} Std.`;
-const count = items => LEVEL.map((_, l) => items.filter(v => prog(v).l === l).length);
-const bar = items => `<div class="bar">${count(items).map((c, l) => l ? `<i class="l${l}" style="width:${items.length ? c / items.length * 100 : 0}%"></i>` : '').join('')}</div>`;
-const tally = items => count(items).map((c, l) => `${c} ${LEVEL[l].toLowerCase()}`).reverse().join(' · ');
+// Anzeige: Stufe 0 wird in "Neu" (nie gesehen) und "Gesehen" (schon dran, noch nichts hängen geblieben) geteilt
+const label = v => { const p = prog(v); return p.l === 0 && p.s ? 'Gesehen' : LEVEL[p.l]; };
+const SHOWN = [['Sitzt', 'l4'], ['Fast sicher', 'l3'], ['Halb drin', 'l2'], ['Angekratzt', 'l1'], ['Gesehen', 'l0'], ['Neu', '']];
+const count = (items, name) => items.filter(v => label(v) === name).length;
+const bar = items => `<div class="bar">${SHOWN.slice(0, -1).reverse().map(([name, c]) => `<i class="${c}" style="width:${items.length ? count(items, name) / items.length * 100 : 0}%"></i>`).join('')}</div>`;
+const tally = items => SHOWN.map(([name]) => `${count(items, name)} ${name.toLowerCase()}`).join(' · ');
 
 /* ---------- Hilfen ---------- */
 const $ = s => document.querySelector(s);
@@ -603,7 +606,7 @@ function home() {
       <label>Schriftzeichen anzeigen <input type="checkbox" id="hz" ${s.hz ? 'checked' : ''}></label>
       <label>Töne müssen stimmen <input type="checkbox" id="tones" ${s.tones ? 'checked' : ''}></label>
     </div>
-    <p class="hint">Neu → Angekratzt → Halb drin → Fast sicher → Sitzt<br>Höher geht es nur mit Abstand: nach 10 Min., 4 Std. und 20 Std., ab „Angekratzt“ nur durch Schreiben.</p>
+    <p class="hint">Neu → Gesehen → Angekratzt → Halb drin → Fast sicher → Sitzt<br>Höher geht es nur mit Abstand: nach 10 Min., 4 Std. und 20 Std., ab „Angekratzt“ nur durch Schreiben.</p>
     ${sec('all', V.length + ' Vokabeln')}${sec('hard', pool('hard').length + ' Vokabeln')}
     <h1>Prüfungen</h1>
     ${EXAMS.map((list, i) => {
@@ -651,7 +654,11 @@ function nextRound() {
       if (p.s && !wait(p)) return 1;
       return p.s ? 3 : 2;
     };
-    list = shuffle(open).sort((a, b) => rank(a) - rank(b) || (rank(a) === 3 ? wait(prog(a)) - wait(prog(b)) : 0)).slice(0, 7);
+    const sorted = shuffle(open).sort((a, b) => rank(a) - rank(b) || (rank(a) === 3 ? wait(prog(a)) - wait(prog(b)) : 0));
+    // 3 der 7 Plätze sind für neue Wörter reserviert, solange es welche gibt
+    const fresh = sorted.filter(v => rank(v) === 2), repeat = sorted.filter(v => rank(v) < 2);
+    const first = repeat.slice(0, 7 - Math.min(3, fresh.length));
+    list = first.concat(fresh.slice(0, 7 - first.length), sorted.filter(v => rank(v) === 3)).slice(0, 7);
   }
   if (!list.length) return done();
   sess.round = list;
@@ -716,7 +723,7 @@ function apply(v, ok, before, firstTry) {
 // Stufe nach der Antwort und wann es frühestens weitergeht
 function levelNote(v) {
   const p = prog(v), w = wait(p);
-  return `Stufe: <b>${LEVEL[p.l]}</b>${w ? ` · Aufstieg frühestens in ${span(w)}` : ''}`;
+  return `Stufe: <b>${label(v)}</b>${w ? ` · Aufstieg frühestens in ${span(w)}` : ''}`;
 }
 function feedback(ok, toneMiss) {
   const q = sess.cur, v = q.v;
